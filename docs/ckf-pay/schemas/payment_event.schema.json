@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ckf.local/schemas/payment_event.schema.json",
+  "title": "CKF Pay - Payment Evidence Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["eventId", "intentId", "type", "ts", "rail", "summary"],
+  "properties": {
+    "eventId": { "type": "string", "minLength": 16, "maxLength": 128 },
+    "intentId": { "type": "string", "minLength": 16, "maxLength": 128 },
+    "type": {
+      "type": "string",
+      "enum": [
+        "intent.created",
+        "rail.selected",
+        "user.redirected",
+        "user.presented_qr",
+        "provider.authorized",
+        "provider.declined",
+        "settlement.pending",
+        "settlement.confirmed",
+        "intent.canceled",
+        "intent.expired",
+        "intent.failed"
+      ]
+    },
+    "ts": { "type": "string", "format": "date-time" },
+    "rail": { "type": "string", "enum": ["partner_ecard_v1", "sepa_credit", "sepa_instant", "open_banking_a2a"] },
+    "provider": { "type": ["string", "null"], "maxLength": 64 },
+    "providerRef": { "type": ["string", "null"], "maxLength": 128 },
+    "summary": { "type": "string", "maxLength": 240 },
+
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "amount": { "type": "integer", "minimum": 1 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "region": { "type": "string", "minLength": 2, "maxLength": 16 },
+        "merchantRef": { "type": "string", "minLength": 3, "maxLength": 64 }
+      }
+    }
+  }
+}

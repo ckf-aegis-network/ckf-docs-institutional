@@ -1,0 +1,65 @@
+{
+  "version": "1.0",
+  "updated_at": "2026-01-19",
+  "codes": {
+    "API_TIMEOUT": {
+      "title": "Timeout API",
+      "steps": [
+        "Vérifier la santé du service backend (logs + CPU/RAM).",
+        "Vérifier les timeouts côté reverse-proxy (nginx) et côté fetch client.",
+        "Vérifier l'egress/DMZ si un upstream externe est requis (en lab: mocks).",
+        "Ajouter/ajuster une métrique de latence sur l'endpoint concerné.",
+        "Rejouer le scénario avec charge légère, puis progressive."
+      ],
+      "paths": [
+        "server/routes/",
+        "server/lib/",
+        "server/metrics/"
+      ],
+      "tags": ["api", "latency", "infra"]
+    },
+    "CSP_BLOCKED": {
+      "title": "CSP bloque une ressource",
+      "steps": [
+        "Inspecter la directive CSP et l'URL de la ressource bloquée.",
+        "Confirmer que la ressource est nécessaire (sinon supprimer).",
+        "Si nécessaire: autoriser via CSP header (pas inline, pas wildcard).",
+        "Vérifier qu'aucun script inline/eval n'est requis (doit rester interdit)."
+      ],
+      "paths": [
+        "server/lib/institutional-headers.js",
+        "public/"
+      ],
+      "tags": ["front", "csp"]
+    },
+    "ROLE_MISCONFIG": {
+      "title": "Rôles smart contract incohérents",
+      "steps": [
+        "Vérifier que DEFAULT_ADMIN et UPGRADER sont détenus par Timelock ou Safe (jamais EOA).",
+        "Vérifier les rôles Guardian/Timelock et les modificateurs sur fonctions sensibles.",
+        "Rejouer le déploiement local depuis zéro et comparer les addresses attendues.",
+        "Ajouter un test unitaire 'roles snapshot' (golden file)."
+      ],
+      "paths": [
+        "contracts/",
+        "test/",
+        "scripts/deploy/"
+      ],
+      "tags": ["chain", "governance"]
+    },
+    "ENV_DRIFT": {
+      "title": "Drift de configuration (.env / flags)",
+      "steps": [
+        "Comparer .env.lab avec .env.production (sans secrets) pour détecter un drift.",
+        "Vérifier les flags (PROD_MODE, FAIL_CLOSED, MUTATION_ALLOWED, etc.).",
+        "Vérifier ports/hosts cohérents (UI vs Admin API).",
+        "Forcer un boot minimal 'fail-closed' puis activer par étapes."
+      ],
+      "paths": [
+        ".env.*",
+        "server/config/"
+      ],
+      "tags": ["config", "ops"]
+    }
+  }
+}

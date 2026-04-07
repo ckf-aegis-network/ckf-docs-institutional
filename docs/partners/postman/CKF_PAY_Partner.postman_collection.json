@@ -1,0 +1,119 @@
+{
+  "info": {
+    "name": "CKF Pay — Partner (Aegis++++)",
+    "_postman_id": "b9d9b9a2-1111-2222-3333-aaaaaaaaaaaa",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// AEGIS++++: auto-generate Idempotency-Key per request (no secrets)",
+          "(function () {",
+          "  function randHex(len) {",
+          "    const chars = '0123456789abcdef';",
+          "    let out = '';",
+          "    for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];",
+          "    return out;",
+          "  }",
+          "",
+          "  // If user pinned idempotency_key manually (non-empty and starts with 'pin_'), keep it.",
+          "  const current = pm.environment.get('idempotency_key');",
+          "  if (current && String(current).startsWith('pin_')) {",
+          "    return;",
+          "  }",
+          "",
+          "  // Create a fresh idempotency key",
+          "  const key = 'idem_' + Date.now() + '_' + randHex(24);",
+          "  pm.environment.set('idempotency_key', key);",
+          "",
+          "  // Safety defaults (do not override if already set)",
+          "  if (!pm.environment.get('ckf_base')) pm.environment.set('ckf_base', 'https://admin.ckf.example');",
+          "  if (!pm.environment.get('partner_return_url')) pm.environment.set('partner_return_url', 'https://partner.tld/return/ckfpay');",
+          "  if (!pm.environment.get('partner_webhook_url')) pm.environment.set('partner_webhook_url', 'https://partner.tld/webhooks/ckfpay');",
+          "})();"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Session",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{idempotency_key}}" }
+        ],
+        "url": {
+          "raw": "{{ckf_base}}/api/public/v1/ckf-pay/session",
+          "host": ["{{ckf_base}}"],
+          "path": ["api", "public", "v1", "ckf-pay", "session"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": \"15.00\",\n  \"currency\": \"EUR\",\n  \"region\": \"FR\",\n  \"merchant\": {\"id\": \"partner_123\", \"name\": \"Partner Name\"},\n  \"order\": {\"id\": \"ORDER-2026-0001\", \"label\": \"Service X\"},\n  \"customer\": {\"reference\": \"cust_abc\"},\n  \"settlement\": {\"mode\": \"AUTO\", \"ckfIncentive\": {\"discountPct\": 10}},\n  \"return_url\": \"{{partner_return_url}}\",\n  \"webhook_url\": \"{{partner_webhook_url}}\"\n}\n"
+        }
+      }
+    },
+    {
+      "name": "Get Session",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "{{ckf_base}}/api/public/v1/ckf-pay/session/{{session_id}}",
+          "host": ["{{ckf_base}}"],
+          "path": ["api", "public", "v1", "ckf-pay", "session", "{{session_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Verify Session",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{idempotency_key}}" }
+        ],
+        "url": {
+          "raw": "{{ckf_base}}/api/public/v1/ckf-pay/session/{{session_id}}/verify",
+          "host": ["{{ckf_base}}"],
+          "path": ["api", "public", "v1", "ckf-pay", "session", "{{session_id}}", "verify"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"proof\": {\n    \"kind\": \"partner_payment\",\n    \"reference\": \"psp_tx_123\"\n  }\n}\n"
+        }
+      }
+    },
+    {
+      "name": "Latest Rate",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "{{ckf_base}}/api/public/v1/ckf-pay/rate/latest",
+          "host": ["{{ckf_base}}"],
+          "path": ["api", "public", "v1", "ckf-pay", "rate", "latest"]
+        }
+      }
+    },
+    {
+      "name": "Institutional Latest Activations",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "{{ckf_base}}/api/institutional/v1/ckf-pay/activations/latest",
+          "host": ["{{ckf_base}}"],
+          "path": ["api", "institutional", "v1", "ckf-pay", "activations", "latest"]
+        }
+      }
+    }
+  ]
+}

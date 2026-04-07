@@ -1,0 +1,51 @@
+service:
+  key: "<service-key>"
+  name: "<Service Name>"
+  mode: "read-only"
+  paid_access: true
+  version: "1.0.0"
+
+security:
+  auth: ["bearer"]
+rate_limit:
+  enabled: true
+  policy: "documented"
+  sla: "none"
+  no_mutation: true
+
+endpoints:
+  - method: GET
+    path: /api/services/<service-key>/status
+    description: Service status and version (read-only)
+    responses: [200, 401, 403]
+
+  - method: GET
+    path: /api/services/<service-key>/snapshot
+    description: Read-only structured snapshot (no secrets)
+    responses: [200, 401, 403]
+
+  - method: GET
+    path: /api/services/<service-key>/exports
+    description: List available evidence exports (manifested)
+    responses: [200, 401, 403]
+
+  - method: GET
+    path: /api/services/<service-key>/exports/{id}
+    description: Download a specific export pack (zip or tar)
+    responses: [200, 401, 403, 404]
+
+  - method: GET
+    path: /api/services/<service-key>/verify
+    description: Verify integrity of an export (hash/manifest check)
+    query:
+      - name: "hash"
+        type: "string"
+        required: true
+    responses: [200, 400, 401, 403]
+
+compliance:
+  caching: "no-store"
+  logging: "append-only"
+  evidence:
+    manifest: true
+    checksums_sha256: true

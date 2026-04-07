@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "jurisdiction": ["EU", "FR"],
+    "lastUpdate": "2025-11-11T00:00:00Z",
+    "version": "1.0.0",
+    "updatedBy": "ComplianceOfficer",
+    "notes": [
+      "Matrice alignée MiCA / RGPD / recommandations AMF.",
+      "Usage prévu: CKF Cyber-Quantum Monetary System, YouTube + communauté."
+    ]
+  },
+  "features": {
+    "AUTO_BUYBACK": {
+      "enabled": true,
+      "riskLevel": "HIGH",
+      "laws": ["MiCA", "MarketAbuseRegulation", "AMF-Guidelines"],
+      "constraints": {
+        "maxDailyVolumeEur": 100000,
+        "requiresMarketAbuseMonitoring": true,
+        "requiresTransparentReporting": true,
+        "requiresLiquidityCheck": true,
+        "minLiquidityPoolEur": 50000,
+        "allowedPairs": ["CKF/BNB", "CKF/USDT"]
+      }
+    },
+
+    "AUTO_VESTING_RELEASE": {
+      "enabled": true,
+      "riskLevel": "MEDIUM",
+      "laws": ["MiCA", "Accounting", "TaxCompliance"],
+      "constraints": {
+        "requiresAuditTrail": true,
+        "requiresHistoryLog": true,
+        "maxReleasePerDay": 2,
+        "requiresBeneficiaryRegistry": true
+      }
+    },
+
+    "REFERRAL_REWARDS": {
+      "enabled": true,
+      "riskLevel": "MEDIUM",
+      "laws": ["ConsumerProtection", "AdvertisingLaw", "GDPR"],
+      "constraints": {
+        "requiresSponsorLabel": true,
+        "requiresTermsAcceptance": true,
+        "requiresKycAboveThreshold": 1000,
+        "maxRewardPerUserEur": 500,
+        "allowAnonymousBelowEur": 50,
+        "requiresAntiAbuseMonitoring": true
+      }
+    },
+
+    "DAO_SANCTIONS": {
+      "enabled": true,
+      "riskLevel": "HIGH",
+      "laws": ["GDPR", "SanctionsRegime", "HumanRights"],
+      "constraints": {
+        "maxRetentionDays": 365,
+        "requiresAppealProcedure": true,
+        "requiresDpoReview": true,
+        "requiresPseudonymisation": true,
+        "requiresClearGrounds": true
+      }
+    },
+
+    "PREMIUM_ACCESS": {
+      "enabled": true,
+      "riskLevel": "LOW",
+      "laws": ["ConsumerProtection", "ECommerce", "GDPR"],
+      "constraints": {
+        "requiresClearPricing": true,
+        "requiresRefundPolicy": true,
+        "requiresKycAboveThreshold": 1000,
+        "requiresDataPortability": true
+      }
+    },
+
+    "INFLUENCER_CAMPAIGNS": {
+      "enabled": true,
+      "riskLevel": "MEDIUM",
+      "laws": ["AdvertisingLaw", "ConsumerProtection", "TaxCompliance"],
+      "constraints": {
+        "requiresSponsorLabel": true,
+        "requiresContractForPaidContent": true,
+        "requiresFiscalNoteForInfluencer": true,
+        "requiresCampaignRegistry": true,
+        "requiresDisclosureOnYouTubeDescription": true
+      }
+    },
+
+    "DATA_LOGS": {
+      "enabled": true,
+      "riskLevel": "MEDIUM",
+      "laws": ["GDPR"],
+      "constraints": {
+        "maxTechnicalLogRetentionDays": 365,
+        "maxUserLogRetentionDays": 90,
+        "requiresAnonymisationAfterDays": 90,
+        "requiresDataDeletionEndpoint": true,
+        "requiresPrivacyPolicyPublished": true
+      }
+    },
+
+    "BANK_MODULE": {
+      "enabled": false,
+      "riskLevel": "CRITICAL",
+      "laws": ["MiCA", "PSD2", "AML-CTF", "BankingLicense"],
+      "constraints": {
+        "requiresLicensedEntity": true,
+        "requiresFullKyc": true,
+        "requiresAmlMonitoring": true,
+        "requiresSupervisionAgreement": true
+      }
+    },
+
+    "INSURANCE_MODULE": {
+      "enabled": false,
+      "riskLevel": "CRITICAL",
+      "laws": ["InsuranceRegulation", "MiCA"],
+      "constraints": {
+        "requiresInsuranceLicense": true,
+        "requiresFormalContract": true,
+        "requiresRiskDisclosure": true
+      }
+    }
+  }
+}

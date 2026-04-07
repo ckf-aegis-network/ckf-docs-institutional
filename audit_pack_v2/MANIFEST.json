@@ -1,0 +1,133 @@
+{
+  "manifest_version": "2.0",
+  "pack_type": "AUDIT_PACK_V2",
+  "pack_id": "ckf-audit-pack-v2-2026-01-30T000000Z",
+  "generated_at_utc": "2026-01-30T00:00:00Z",
+  "timezone": "UTC",
+  "producer": {
+    "system": "CKF Aegis Network",
+    "mode": "institutional",
+    "standard": "AEGIS++++"
+  },
+  "scope": {
+    "includes": [
+      "governance",
+      "security",
+      "operations",
+      "ckf_pay",
+      "evidence",
+      "snapshots",
+      "appendices"
+    ],
+    "excludes": [
+      "secrets",
+      "private_keys",
+      "credentials",
+      "pii",
+      "marketing_materials",
+      "investment_advice",
+      "yield_or_roi_claims"
+    ]
+  },
+  "integrity": {
+    "hash_algorithm": "sha256",
+    "checksums_file": "CHECKSUMS.sha256",
+    "root_hash_sha256": "REPLACE_WITH_COMPUTED_ROOT_HASH",
+    "signature_file": "SIGNATURE.sig"
+  },
+  "public_keys": [
+    {
+      "key_id": "ckf-auditpack-signing-key-01",
+      "algorithm": "ed25519",
+      "encoding": "base64",
+      "public_key": "REPLACE_WITH_BASE64_PUBLIC_KEY",
+      "purpose": "manifest_signature"
+    }
+  ],
+  "directories": [
+    {
+      "name": "GOVERNANCE",
+      "path": "GOVERNANCE/",
+      "purpose": "authority_constraints_and_succession"
+    },
+    {
+      "name": "SECURITY",
+      "path": "SECURITY/",
+      "purpose": "security_doctrine_fail_closed_and_controls"
+    },
+    {
+      "name": "OPERATIONS",
+      "path": "OPERATIONS/",
+      "purpose": "operational_boundaries_continuity_and_incidents"
+    },
+    {
+      "name": "CKF_PAY",
+      "path": "CKF_PAY/",
+      "purpose": "orchestration_templates_partner_constraints"
+    },
+    {
+      "name": "EVIDENCE",
+      "path": "EVIDENCE/",
+      "purpose": "evidence_packs_samples_manifests_logs"
+    },
+    {
+      "name": "SNAPSHOTS",
+      "path": "SNAPSHOTS/",
+      "purpose": "frozen_state_at_export_time"
+    },
+    {
+      "name": "APPENDICES",
+      "path": "APPENDICES/",
+      "purpose": "clarifications_known_limits_intentional_absences"
+    }
+  ],
+  "files": [
+    {
+      "path": "README_AUDITOR.md",
+      "sha256": "REPLACE_WITH_SHA256",
+      "bytes": 0,
+      "content_type": "text/markdown",
+      "role": "entrypoint"
+    },
+    {
+      "path": "MANIFEST.json",
+      "sha256": "REPLACE_WITH_SHA256",
+      "bytes": 0,
+      "content_type": "application/json",
+      "role": "manifest"
+    },
+    {
+      "path": "CHECKSUMS.sha256",
+      "sha256": "REPLACE_WITH_SHA256",
+      "bytes": 0,
+      "content_type": "text/plain",
+      "role": "checksums"
+    },
+    {
+      "path": "SIGNATURE.sig",
+      "sha256": "REPLACE_WITH_SHA256",
+      "bytes": 0,
+      "content_type": "application/octet-stream",
+      "role": "signature"
+    }
+  ],
+  "policy": {
+    "read_only": true,
+    "no_web_actions": true,
+    "fail_closed": true,
+    "no_pii": true,
+    "no_secrets": true,
+    "immutability": {
+      "sealed_on_export": true,
+      "regeneration_policy": "prohibited"
+    }
+  },
+  "compatibility": {
+    "schema": "MANIFEST.schema.json",
+    "minimum_tooling": [
+      "sha256sum",
+      "openssl_or_equivalent",
+      "json_parser"
+    ]
+  }
+}
